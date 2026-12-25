@@ -1,0 +1,396 @@
+{
+  "platform": "gamecube",
+  "game_id": "GNT",
+  "performance_mode": "lightweight_gamecube_first",
+  "mods": {
+    "scan_paths": [
+      "Mods/Stages",
+      "Load/Textures/GNT/Stages"
+    ],
+    "priority": "codex-stage-first",
+    "default_stages": [
+      {
+        "id": "stage_1_daylight",
+        "name": "Stage 1: Daylight Test Arena",
+        "source": "builtin-test",
+        "enabled": true
+      },
+      {
+        "id": "stage_2_nightlight",
+        "name": "Stage 2: Nightlight Test Arena",
+        "source": "builtin-test",
+        "enabled": true
+      },
+      {
+        "id": "stage_3_sunset_grass",
+        "name": "Stage 3: Sunset Grassland Arena",
+        "source": "builtin-test",
+        "enabled": true
+      }
+    ],
+    "exclusive": true,
+    "active": null,
+    "profiles": {
+      "stage1_day_grid": {
+        "card": "The Great Naruto Bridge - Stage 1",
+        "mode": 1,
+        "sky": "day",
+        "floor": "white tile with subtle black grid",
+        "sun": false,
+        "wind": false,
+        "ambient": [
+          0.82,
+          0.84,
+          0.86
+        ],
+        "key": [
+          1.0,
+          0.97,
+          0.87
+        ],
+        "style": "2003 GameCube",
+        "audio": "ending_trk"
+      },
+      "stage2_night_grid": {
+        "card": "Academy-Rooftop",
+        "mode": 2,
+        "sky": "night",
+        "floor": "white tile with subtle black grid",
+        "sun": false,
+        "wind": false,
+        "ambient": [
+          0.26,
+          0.32,
+          0.48
+        ],
+        "key": [
+          0.6,
+          0.72,
+          1.0
+        ],
+        "style": "2003 GameCube",
+        "audio": "ending_trk"
+      },
+      "stage3_sunset_grass": {
+        "card": "Village Hidden in the Leaves - Gate",
+        "mode": 3,
+        "sky": "yellow sunset",
+        "floor": "low-poly grass",
+        "sun": true,
+        "wind": true,
+        "ambient": [
+          0.68,
+          0.53,
+          0.32
+        ],
+        "key": [
+          1.0,
+          0.79,
+          0.36
+        ],
+        "style": "2003 GameCube",
+        "audio": "ending_trk"
+      }
+    },
+    "disc_routes": {
+      "GNRJDA": [
+        "fpack/stg/0010000.fpk",
+        "fpack/stg/0020000.fpk",
+        "fpack/stg/0030000.fpk",
+        "fpack/stg/0040000.fpk",
+        "fpack/stg/0050000.fpk",
+        "fpack/stg/0060000.fpk",
+        "fpack/stg/0070000.fpk",
+        "fpack/stg/0080000.fpk"
+      ],
+      "G2NJDA": [
+        "fpack/stg/0010000.fpk",
+        "fpack/stg/0020000.fpk",
+        "fpack/stg/0030000.fpk",
+        "fpack/stg/0040000.fpk",
+        "fpack/stg/0050000.fpk",
+        "fpack/stg/0060000.fpk",
+        "fpack/stg/0070000.fpk",
+        "fpack/stg/0080000.fpk"
+      ],
+      "G3NJDA": [
+        "fpack/stg/0010000.fpk",
+        "fpack/stg/0020000.fpk",
+        "fpack/stg/0030000.fpk",
+        "fpack/stg/0040000.fpk",
+        "fpack/stg/0050000.fpk",
+        "fpack/stg/0060000.fpk",
+        "fpack/stg/0070000.fpk",
+        "fpack/stg/0080000.fpk"
+      ],
+      "G4NJDA": [
+        "fpack/stg/0010000.fpk",
+        "fpack/stg/0020000.fpk",
+        "fpack/stg/0030000.fpk",
+        "fpack/stg/0040000.fpk",
+        "fpack/stg/0050000.fpk",
+        "fpack/stg/0060000.fpk",
+        "fpack/stg/0070000.fpk",
+        "fpack/stg/0080000.fpk"
+      ]
+    },
+    "target": "fpack/stg/*.fpk",
+    "music": "Wind.trk",
+    "source": "movie/ending.h4m",
+    "allow_codex_override_builtins": true,
+    "stage_audio_overrides": {
+      "enabled_for_test_stages": true,
+      "stages": [
+        "stage_1_daylight",
+        "stage_2_nightlight",
+        "stage_3_sunset_grass"
+      ],
+      "track": "Wind",
+      "paths": [
+        "Audio/Mods/wind.trk",
+        "Audio/Mods/wind.ogg",
+        "Audio/Mods/wind.wav"
+      ],
+      "fallback_to_cached_trk_on_disable": true
+    },
+    "stage_performance": {
+      "scope": "fpack/stg/*.fpk",
+      "default_mask": 0,
+      "options": [
+        "half_size",
+        "reduce_large",
+        "strip_mips",
+        "skip_enhancement",
+        "skip_grading",
+        "hide_additive",
+        "hide_layered_alpha",
+        "hide_small_alpha",
+        "hide_lines_points",
+        "hide_upright_panels",
+        "hide_efb_effects",
+        "hide_stage_shadows"
+      ]
+    }
+  },
+  "hud": {
+    "button": "≡",
+    "hidden_top_buttons": [
+      "60 FPS",
+      "Graphics",
+      "Textures",
+      "Exit"
+    ],
+    "menu_items": [
+      "quick_graphics",
+      "touch_controls_mode",
+      "exit_game"
+    ],
+    "live_counter": [
+      "fps",
+      "speed_percent"
+    ],
+    "pin_counter": false,
+    "menu_button": "≡",
+    "quick_menu_items": [
+      "live_fps_counter",
+      "quick_graphics",
+      "aspect_ratio",
+      "widescreen_hack",
+      "lossless_scaling",
+      "frame_boost",
+      "touch_controls_mode",
+      "exit_game"
+    ]
+  },
+  "input": {
+    "touch_mode": "auto",
+    "auto_hide_on": [
+      "bluetooth_controller",
+      "usb_controller",
+      "usb_keyboard"
+    ]
+  },
+  "graphics": {
+    "aspect_ratio_options": [
+      "Auto",
+      "Force 16:9",
+      "Force 4:3",
+      "Stretch to Window"
+    ],
+    "aspect_ratio": "Auto",
+    "widescreen_hack": false,
+    "widescreen_hack_warning": "Forces the game to output graphics for any aspect ratio. Use with \"Aspect Ratio\" set to \"Force 16:9\" to force 4:3-only games to run at 16:9. Rarely produces good results and often partially breaks graphics and game UIs. Unnecessary (and detrimental) if using any AR/Gecko-code widescreen patches. If unsure, leave this unchecked.",
+    "lossless_scaling": {
+      "active": "ls1_balanced",
+      "lightweight_only_guard": true,
+      "options": [
+        {
+          "id": "off",
+          "label": "Off",
+          "shader": null
+        },
+        {
+          "id": "ls1_balanced",
+          "label": "LS1 (Balanced)",
+          "shader": "ls1_balanced"
+        },
+        {
+          "id": "ls1_sharp",
+          "label": "LS1 (Sharp)",
+          "shader": "ls1_sharp"
+        },
+        {
+          "id": "ls1_extreme",
+          "label": "LS1 (Extreme)",
+          "shader": "ls1_extreme"
+        },
+        {
+          "id": "fsr_quality",
+          "label": "FSR (Quality)",
+          "shader": "fsr_easu_rcas_q"
+        },
+        {
+          "id": "fsr_balanced",
+          "label": "FSR (Balanced)",
+          "shader": "fsr_easu_rcas_b"
+        },
+        {
+          "id": "fsr_performance",
+          "label": "FSR (Performance)",
+          "shader": "fsr_easu_rcas_p"
+        },
+        {
+          "id": "nis_sharp",
+          "label": "NIS (Sharp)",
+          "shader": "nis_sharp"
+        },
+        {
+          "id": "integer_scaling",
+          "label": "Integer Scaling",
+          "shader": "nearest_integer"
+        },
+        {
+          "id": "bicubic",
+          "label": "Bicubic",
+          "shader": "bicubic"
+        },
+        {
+          "id": "lanczos",
+          "label": "Lanczos",
+          "shader": "lanczos"
+        },
+        {
+          "id": "anime4k_lite",
+          "label": "Anime4K-Lite",
+          "shader": "anime4k_lite_2d"
+        },
+        {
+          "id": "custom_shader",
+          "label": "Custom Shader",
+          "shader": "Shaders/Lossless/custom.glsl"
+        },
+        {
+          "id": "bilinear_soft",
+          "label": "Bilinear Soft",
+          "shader": "bilinear_soft"
+        },
+        {
+          "id": "adaptive_sharpen",
+          "label": "Adaptive Sharpen",
+          "shader": "adaptive_sharpen"
+        }
+      ],
+      "level": 5,
+      "level_min": 1,
+      "level_max": 9,
+      "level_wrap": true
+    },
+    "frame_boost": {
+      "profiles": {
+        "default": 60,
+        "performance": 90,
+        "extreme": 120
+      },
+      "selected": "default",
+      "cap_to_active_refresh": true,
+      "guest_clock_scale": 1.0,
+      "simulation_hz": 60
+    },
+    "in_game_fps": {
+      "show_counter_in_menu": true,
+      "show_hud_badge": false,
+      "simulation_tick_hz": 60,
+      "respect_display_refresh_cap": true,
+      "profiles": {
+        "default": {
+          "label": "Default",
+          "target_fps": 60,
+          "pacing": "vsync_native"
+        },
+        "performance": {
+          "label": "Performance",
+          "target_fps": 90,
+          "pacing": "frame_pace_90"
+        },
+        "extreme": {
+          "label": "Extreme",
+          "target_fps": 120,
+          "pacing": "frame_pace_120_low_latency"
+        }
+      },
+      "active_profile": "default"
+    },
+    "disable_fog": false,
+    "disable_fog_warning": "Makes distant objects more visible by removing fog, thus increasing the overall detail. Disabling fog will break some games which rely on proper fog emulation.",
+    "speed_limit": {
+      "label": "Speed Limit (0% = Unlimited)",
+      "default_percent": 100,
+      "unlimited": 0,
+      "fixed_values": [
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165,
+        170,
+        175,
+        180,
+        185,
+        190,
+        195,
+        200
+      ],
+      "change_audio_pitch": false,
+      "unlimited_pitch_percent": 100
+    }
+  },
+  "credits": {
+    "port": "SARUTO503",
+    "repo": "Jack Musajo",
+    "disclaimer": "DISCLAIMER.txt"
+  }
+}
