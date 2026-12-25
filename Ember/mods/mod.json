@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "stage": "",
+  "exclusive": true,
+  "mods": [
+    {
+      "pak": "Stage_Day_Grid.pak",
+      "enabled": false
+    },
+    {
+      "pak": "Stage_Night_Grid.pak",
+      "enabled": false
+    },
+    {
+      "pak": "Stage_GC_YellowSky.pak",
+      "enabled": false
+    }
+  ]
+}

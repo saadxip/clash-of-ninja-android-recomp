@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.gamepad" android:required="false"/>
+    <uses-feature android:name="android.hardware.vulkan.level" android:required="false" android:version="0"/>
+    <uses-feature android:glEsVersion="0x00030000" android:required="false"/>
+    <application android:hardwareAccelerated="true" android:allowBackup="false"
+        android:supportsRtl="true" android:theme="@style/Theme.Ember"
+        android:label="Ember • Ninja Port" android:icon="@drawable/ic_ember">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".DriverService" android:process=":gpu" android:isolatedProcess="true" android:exported="false"/>
+        <activity android:name=".PlayActivity" android:process=":play" android:exported="false"
+            android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|keyboardHidden|keyboard|navigation"/>
+    </application>
+</manifest>

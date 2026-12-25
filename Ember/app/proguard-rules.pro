@@ -1,0 +1,2 @@
+-keep class dev.ember.port.Native { *; }
+-keep class dev.ember.port.DriverLink { *; }

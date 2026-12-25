@@ -1,0 +1,17 @@
+.gradle/
+.kotlin/
+**/build/
+**/.cxx/
+.idea/
+local.properties
+private/
+*.iso
+*.rvz
+*.dol
+*.fpk
+*.h4m
+*.trk
+*.keystore
+*.p12
+*.jks
+__pycache__/

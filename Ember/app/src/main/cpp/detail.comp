@@ -1,0 +1,16 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0,std430) buffer Pixels { uint rgba[]; };
+layout(push_constant) uniform Config { int w; int h; int tier; };
+vec4 at(int x,int y){return unpackUnorm4x8(rgba[clamp(y,0,h-1)*w+clamp(x,0,w-1)]);}
+void main(){
+    int x=int(gl_GlobalInvocationID.x),y=int(gl_GlobalInvocationID.y);
+    if(x>=w||y>=h)return;
+    vec4 c=at(x,y);
+    vec3 n=at(x,y-1).rgb,s=at(x,y+1).rgb,e=at(x+1,y).rgb,a=at(x-1,y).rgb;
+    vec3 avg=(n+s+e+a)*0.25;
+    if(tier==4)avg=avg*0.75+(at(x-1,y-1).rgb+at(x-1,y+1).rgb+at(x+1,y-1).rgb+at(x+1,y+1).rgb)*0.0625;
+    float gain=tier==0?-0.15:tier==1?-0.06:tier==2?0.08:tier==3?0.16:0.25;
+    c.rgb=clamp(c.rgb+gain*(c.rgb-avg),0.0,1.0);
+    rgba[w*h+y*w+x]=packUnorm4x8(c);
+}

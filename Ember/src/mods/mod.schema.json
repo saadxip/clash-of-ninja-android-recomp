@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ember stage selection",
+  "type": "object",
+  "required": [
+    "version",
+    "exclusive",
+    "mods"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "exclusive": {
+      "const": true
+    },
+    "mods": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/record",
+          "properties": {
+            "pak": {
+              "const": "Stage_Day_Grid.pak"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/record",
+          "properties": {
+            "pak": {
+              "const": "Stage_Night_Grid.pak"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/record",
+          "properties": {
+            "pak": {
+              "const": "Stage_GC_YellowSky.pak"
+            }
+          }
+        }
+      ],
+      "contains": {
+        "properties": {
+          "enabled": {
+            "const": true
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
+      "minContains": 0,
+      "maxContains": 1
+    },
+    "stage": {
+      "type": "string",
+      "pattern": "^$|^fpack/stg/[A-Za-z0-9_-]+\\.fpk$",
+      "maxLength": 240
+    },
+    "stageSlot": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "description": "Explicitly assigned arena. Must match the enabled package index. Required for unnumbered stage paths."
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "pak",
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
